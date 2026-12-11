@@ -1,0 +1,45 @@
+version: "2"
+
+linters:
+  enable:
+    - bodyclose
+    - errcheck
+    - errorlint
+    # The two cheap rule-enforcers, on top of the thin bug-finding set.
+    # `wrapcheck` was considered and rejected as too noisy; `sloglint` is inert
+    # on a logrus codebase.
+    - forbidigo
+    - godox
+    - gosec
+    - govet
+    - ineffassign
+    - misspell
+    - revive
+    - staticcheck
+    - unused
+
+  settings:
+    godox:
+      keywords: [TODO, FIXME, HACK, XXX]
+    forbidigo:
+      forbid:
+        - pattern: ^time\.Now$
+          msg: "FC-GEN-055: inject a clock."
+        - pattern: ^os\.Getenv$
+          msg: "FC-GEN-055: read env once at startup into validated config."
+
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters: [errcheck, gosec, forbidigo]
+      # main/cmd is where env *is* read once and a clock *is* constructed.
+      - path: (^|/)(main|cmd)/
+        linters: [forbidigo]
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+
+issues:
+  max-same-issues: 0

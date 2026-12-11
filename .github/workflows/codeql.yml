@@ -1,0 +1,42 @@
+# Managed centrally — edit the shared config, not this copy.
+#
+# CodeQL lives in the language overlay, not in the shared security.yml: the
+# analysis is language-specific, and the shared file cannot know what the repo
+# is written in. The previous shape — a commented-out stub in security.yml
+# saying "uncomment once the repo has code" — shipped to every repo and stayed
+# commented in all of them long after the code arrived.
+name: codeql
+
+on:
+  # No push trigger: the pull request already ran this on the identical
+  # tree. What a merge cannot tell you, the schedule below can.
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1" # weekly, catches newly published queries
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  codeql:
+    name: codeql
+    # GitHub Advanced Security is required for this on private repos; skip instead of failing red.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # upload SARIF to the Security tab
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [go]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066  # v4.39.3
+        with:
+          languages: ${{ matrix.language }}
+      - uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066  # v4.39.3
