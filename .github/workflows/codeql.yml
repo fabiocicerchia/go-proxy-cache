@@ -1,0 +1,48 @@
+# Managed centrally — edit the shared config, not this copy.
+#
+# Rendered by check-drift.sh from repo-skeleton's overlays/codeql.yml: one
+# template whose matrix holds one `# >>> tier:NAME` block per language, kept
+# only where the repo has that language. A repo is often two at once — a
+# Python tool with a VS Code extension under extensions/ — and one overlay per
+# language could only ever keep the last one, which is how that extension's
+# TypeScript stopped being analysed. Not rendered where no language applies.
+#
+# Not in security.yml: the analysis is language-specific, and a commented-out
+# stub there ("uncomment once the repo has code") stayed commented everywhere.
+name: codeql
+
+on:
+  # No push trigger: the pull request already ran this on the identical
+  # tree. What a merge cannot tell you, the schedule below can.
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1" # weekly, catches newly published queries
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  codeql:
+    name: codeql
+    # GitHub Advanced Security is required for this on private repos; skip instead of failing red.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # upload SARIF to the Security tab
+    strategy:
+      fail-fast: false
+      matrix:
+        language:
+          - go
+          - javascript-typescript
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934  # v4.39.5
+        with:
+          languages: ${{ matrix.language }}
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934  # v4.39.5
