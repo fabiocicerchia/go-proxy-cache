@@ -43,3 +43,13 @@ jobs:
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a  # v9.3.0
         with:
           version: v2.13.2
+
+      # Known vulnerabilities in code this module actually calls, the standard
+      # library included. trivy and osv-scanner read go.mod and see a vulnerable
+      # module; govulncheck sees whether the vulnerable function is reached, and
+      # catches the stdlib CVEs a go.mod scan cannot. The Go repos ran it before
+      # the sync and the first rendered overlay dropped it.
+      # Pinned, not @latest: `go run` resolves through the checksum database, so
+      # a pinned version is also a verified one.
+      - name: govulncheck
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
