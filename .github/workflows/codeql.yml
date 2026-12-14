@@ -1,10 +1,14 @@
 # Managed centrally — edit the shared config, not this copy.
 #
-# CodeQL lives in the language overlay, not in the shared security.yml: the
-# analysis is language-specific, and the shared file cannot know what the repo
-# is written in. The previous shape — a commented-out stub in security.yml
-# saying "uncomment once the repo has code" — shipped to every repo and stayed
-# commented in all of them long after the code arrived.
+# Rendered by check-drift.sh from repo-skeleton's overlays/codeql.yml: one
+# template whose matrix holds one `# >>> tier:NAME` block per language, kept
+# only where the repo has that language. A repo is often two at once — a
+# Python tool with a VS Code extension under extensions/ — and one overlay per
+# language could only ever keep the last one, which is how that extension's
+# TypeScript stopped being analysed. Not rendered where no language applies.
+#
+# Not in security.yml: the analysis is language-specific, and a commented-out
+# stub there ("uncomment once the repo has code") stayed commented everywhere.
 name: codeql
 
 on:
@@ -33,10 +37,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: [go]
+        language:
+          - go
+          - javascript-typescript
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-      - uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066  # v4.39.3
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934  # v4.39.5
         with:
           languages: ${{ matrix.language }}
-      - uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066  # v4.39.3
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934  # v4.39.5
