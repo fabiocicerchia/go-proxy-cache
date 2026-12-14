@@ -1,15 +1,16 @@
 version: "2"
 
 linters:
+  default: standard
   enable:
     - bodyclose
     - errcheck
-    - errorlint
+    - errorlint         # FC-GO-005 - catches == on errors and missing %w
     # The two cheap rule-enforcers, on top of the thin bug-finding set.
     # `wrapcheck` was considered and rejected as too noisy; `sloglint` is inert
     # on a logrus codebase.
-    - forbidigo
-    - godox
+    - forbidigo         # FC-GEN-055 - time.Now, os.Getenv only in the root
+    - godox             # FC-GEN-010 - no TODO/FIXME/HACK markers
     - gosec
     - govet
     - ineffassign
@@ -18,7 +19,32 @@ linters:
     - staticcheck
     - unused
 
+    # House set, adopted across the Go repos (aws-killswitch, expiry-radar,
+    # sci-disclose) after this file was written, and brought back here so the
+    # next sync does not strip it from them again.
+    - contextcheck      # FC-GO-009
+    - noctx             # FC-GEN-032
+    - nilerr
+    - errname
+    - exhaustive
+    - gocritic
+    # FC-GEN-045 - 120 columns. gofmt does not wrap, so nothing else here
+    # holds the line.
+    - lll
+    - testifylint
+    - unconvert
+    - unparam
+    - usestdlibvars
+    - wastedassign
+
   settings:
+    lll:
+      line-length: 120
+    errcheck:
+      check-type-assertions: true
+      check-blank: true         # FC-GO-007 - a discarded error must be explicit
+    exhaustive:
+      default-signifies-exhaustive: true
     godox:
       keywords: [TODO, FIXME, HACK, XXX]
     forbidigo:
@@ -27,19 +53,35 @@ linters:
           msg: "FC-GEN-055: inject a clock."
         - pattern: ^os\.Getenv$
           msg: "FC-GEN-055: read env once at startup into validated config."
+    revive:
+      rules:
+        - name: exported        # FC-GEN-008
+        - name: context-as-argument
+        - name: error-return
+        - name: error-naming
+        - name: package-comments
 
   exclusions:
     rules:
+      # Tests may freeze the clock directly.
       - path: _test\.go
         linters: [errcheck, gosec, forbidigo]
       # main/cmd is where env *is* read once and a clock *is* constructed.
       - path: (^|/)(main|cmd)/
         linters: [forbidigo]
 
+issues:
+  # Report every finding. The defaults stop at three issues per message and
+  # fifty per linter, which turns a backlog into a number that stops moving
+  # while the work is still there.
+  max-issues-per-linter: 0
+  max-same-issues: 0
+
 formatters:
   enable:
     - gofmt
     - goimports
-
-issues:
-  max-same-issues: 0
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/fabiocicerchia/go-proxy-cache   # FC-GO-001 - rendered per repo by check-drift.sh

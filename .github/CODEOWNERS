@@ -1,2 +1,2 @@
-# Default owner for everything in this repository.
-*	@fabiocicerchia
+# Workflows and repo automation need the owner's review.
+/.github/ @fabiocicerchia

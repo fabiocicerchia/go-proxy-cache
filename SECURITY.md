@@ -7,7 +7,7 @@
 | latest   | ✅        |
 | < latest | ❌        |
 
-Only the latest release of `fabiocicerchia-go-proxy-cache` receives security fixes.
+Only the latest release of `go-proxy-cache` receives security fixes.
 
 ## Reporting a vulnerability
 
