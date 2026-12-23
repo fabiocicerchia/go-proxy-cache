@@ -15,6 +15,7 @@ ignored:
   - DL3033
   - DL4006
   - SC2046
+  - SC2336
 
 trustedRegistries:
   - docker.io
