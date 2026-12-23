@@ -186,8 +186,6 @@ repos:
         # across parallel npx processes that race on the same cache.
         require_serial: true
 
-
-
   # Shell. Picks up extensionless scripts by shebang, so `bin/` entrypoints and
   # other extensionless scripts are covered too.
   - repo: https://github.com/shellcheck-py/shellcheck-py
