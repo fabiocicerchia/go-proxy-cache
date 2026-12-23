@@ -50,11 +50,15 @@ jobs:
           # apiVersion and a kind, so kubeconform validates it as a
           # Kubernetes manifest and fails on a schema that does not
           # exist. It is not one, and there is nothing to fix in it.
-          FILTER_REGEX_EXCLUDE: (kubernetes/helm/templates/.*|catalog-info\.yaml)
+          # kustomization.yaml is the same case: read by kustomize, no schema.
+          FILTER_REGEX_EXCLUDE: (kubernetes/helm/templates/.*|catalog-info\.yaml|.*/kustomization\.yaml)
 
           # Renamed from DOCKERFILE_HADOLINT_FILE_NAME in v6; resolved relative
           # to LINTER_RULES_PATH, which still defaults to .github/linters.
           DOCKERFILE_HADOLINT_CONFIG_FILE: .hadolint.yml
+          # Same for zizmor, whose config lives one level up, where running it by
+          # hand finds it too. Without this the file was never read here.
+          GITHUB_ACTIONS_ZIZMOR_CONFIG_FILE: ../zizmor.yml
 
           # Turned off explicitly, each for its own reason. super-linter's
           # rule is that setting VALIDATE_* to false disables exactly those and
@@ -86,3 +90,14 @@ jobs:
           VALIDATE_JSCPD: false
           VALIDATE_BIOME_FORMAT: false
           VALIDATE_BIOME_LINT: false
+          # The pre-commit gate in code-quality.yml checks all of these, with this
+          # repo's own settings. Here they run on defaults, and the two disagree.
+          VALIDATE_EDITORCONFIG: false
+          VALIDATE_JSON_PRETTIER: false
+          VALIDATE_JSONC_PRETTIER: false
+          VALIDATE_MARKDOWN: false
+          VALIDATE_MARKDOWN_PRETTIER: false
+          VALIDATE_NATURAL_LANGUAGE: false
+          VALIDATE_PYTHON_BLACK: false
+          VALIDATE_PYTHON_MYPY: false
+          VALIDATE_PYTHON_PYLINT: false

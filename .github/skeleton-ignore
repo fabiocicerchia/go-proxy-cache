@@ -1,0 +1,5 @@
+# Managed files this repo owns: check-drift.sh neither reports nor writes them.
+.github/workflows/ci.yml  # main.yml builds and runs the whole suite against its services
+.github/workflows/codeql.yml  # codeql-analysis.yml already covers go and javascript
+.golangci.yml  # not adopted yet: about 300 findings, see linter.yml
+.hadolint.yaml  # also accepts what these images already do, listed in the file

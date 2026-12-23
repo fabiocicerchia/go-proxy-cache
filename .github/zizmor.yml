@@ -6,3 +6,19 @@ rules:
       # in a script step. That is a fair simplification but it is a change to
       # how releases are cut, not a security finding — it wants its own PR.
       - release.yml
+  artipacked:
+    ignore:
+      # Shared workflows: they only read the checkout and none of them uploads
+      # it as an artifact. Setting persist-credentials belongs in repo-skeleton,
+      # where every repo would get it.
+      - carbon-badge.yml
+      - code-quality.yml
+      - depwatch.yml
+      - docs.yml
+      - gandalf-pr-review.yml
+      - sbom.yml
+      - security.yml
+      - supply-chain.yml
+  self-repository:
+    ignore:
+      - supply-chain.yml
