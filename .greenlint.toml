@@ -1,0 +1,12 @@
+# Existing files with a finding nobody has acted on yet. New files are scanned:
+# fix a file and take it off this list, rather than adding one.
+ignore = [
+  "docs/examples/cache/deployment.yaml",  # GL014
+  "docs/examples/proxy/deployment.yaml",  # GL014
+  "kubernetes/kustomize/cache/deployment.yaml",  # GL014
+  "kubernetes/kustomize/proxy/deployment.yaml",  # GL014
+  "server/server.go",  # GL002
+  "test/benchmark/docker-compose.yml",  # GL034
+  "test/full-setup/docker-compose.yml",  # GL034
+  "test/full-setup/kubernetes/k8s.yml",  # GL014
+]

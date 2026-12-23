@@ -1,0 +1,4 @@
+{
+  // The only JavaScript here is the websocket rig the functional tests talk to.
+  "files": { "includes": ["**", "!test/full-setup/ws"] }
+}

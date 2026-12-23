@@ -32,7 +32,7 @@ type RequestCallDTO struct {
 	CacheObject cache.Object
 }
 
-// RetrieveCachedContent - Retrives the cached response.
+// RetrieveCachedContent - Retrieves the cached response.
 func RetrieveCachedContent(ctx context.Context, rc RequestCallDTO, logger *log.Entry) (cache.URIObj, error) {
 	err := rc.CacheObject.RetrieveFullPage()
 	if err != nil {
