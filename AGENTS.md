@@ -29,21 +29,20 @@ thing everywhere. FC-GEN-058: a verb this repo cannot support must **fail** —
 nothing. Wire it, or declare it under `## Not applicable` in README.md.
 
 ```sh
-make help     # Show this help
+make help     # Every target this repo has
 make setup    # Install the pre-commit hook
 make lint     # Run all pre-commit checks on the whole tree — the gate
 make format   # Rewrite what the gate can fix
-make install  # (wire this up)
-make build    # (wire this up)
-make run      # (wire this up)
-make test     # (wire this up — ci.yml runs it)
-make analyze  # (wire this up)
+make test     # Run the tests
 ```
 
-All eight verbs ship here (FC-GEN-057). The unwired ones fail with a message
-saying so; wire them, or turn them into declared no-ops that exit 0 and print
-why they do not apply, listed under "Not applicable" in the README
-(FC-GEN-058).
+`install`, `build`, `run` and `analyze` complete the eight. One that does not
+apply is a declared no-op that exits 0 and prints why, listed under "Not
+applicable" in the README (FC-GEN-058).
+
+`make help` is the truth where this list and the Makefile disagree: a repo with
+its own Makefile may name things differently. `pre-commit install` and
+`pre-commit run --all-files` are what `setup` and `lint` stand for.
 
 ## Tooling
 
