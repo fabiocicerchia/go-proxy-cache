@@ -2,6 +2,7 @@
 [extend]
 useDefault = true
 
-[[allowlists]]
+# Singular: the version in gitleaks-action predates [[allowlists]].
+[allowlist]
 description = "A commented-out, self-signed test key for testing.local"
 paths = ['^test/full-setup/kubernetes/k8s\.yml$']
