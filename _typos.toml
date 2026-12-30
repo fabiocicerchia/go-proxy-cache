@@ -15,7 +15,8 @@ extend-exclude = ["CHANGELOG.md", ".gitchangelog.rc", ".env.dist", ".atlas-specs
 # typos only skips hex that starts with a digit, so a hash beginning with a
 # letter is split into words and "ba" is reported as "by"/"be". Ignore
 # SHA-shaped labels and commit URLs, so CHANGELOG.md prose is still checked.
-extend-ignore-re = ["/commit/[0-9a-f]{7,40}", "\\[[0-9a-f]{7,40}\\]"]
+extend-ignore-re = [  "[A-Za-z0-9+/=]{40,}", # base64: the test key in test/full-setup/kubernetes/k8s.yml
+"/commit/[0-9a-f]{7,40}", "\\[[0-9a-f]{7,40}\\]"]
 
 [default.extend-words]
 # A deliberately misspelt config key: the spec checks it is rejected.

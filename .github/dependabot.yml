@@ -53,3 +53,15 @@ updates:
     groups:
       go:
         patterns: ["*"]
+
+  # The Dockerfiles are in docker/, not at the root.
+  - package-ecosystem: docker
+    directory: /docker
+    schedule:
+      interval: weekly
+      day: sunday
+    cooldown:
+      default-days: 7
+    groups:
+      docker:
+        patterns: ["*"]

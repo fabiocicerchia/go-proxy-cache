@@ -1,0 +1,7 @@
+# The default rules, minus one file.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "A commented-out, self-signed test key for testing.local"
+paths = ['^test/full-setup/kubernetes/k8s\.yml$']

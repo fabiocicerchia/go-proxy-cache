@@ -65,6 +65,8 @@ repos:
       - id: check-shebang-scripts-are-executable
 
       - id: detect-private-key
+        # A commented-out, self-signed test key for testing.local.
+        exclude: ^test/full-setup/kubernetes/k8s\.yml$
       - id: detect-aws-credentials
         # Without this the hook fails on any machine that has no
         # ~/.aws/credentials — i.e. every CI runner — regardless of the diff.
