@@ -1,0 +1,34 @@
+# Accepted HIGH findings, each with its reason. They expire, and then the gate
+# asks again.
+misconfigurations:
+  - id: KSV-0014
+    paths:
+      - "kubernetes/**"
+      - "docs/examples/**"
+      - "test/full-setup/**"
+    expired_at: 2027-06-30
+    statement: Pod hardening changes the published charts for their users, so it needs a release of its own.
+  - id: KSV-0118
+    paths:
+      - "kubernetes/**"
+      - "docs/examples/**"
+      - "test/full-setup/**"
+    expired_at: 2027-06-30
+    statement: Pod hardening changes the published charts for their users, so it needs a release of its own.
+  - id: KSV-0109
+    paths:
+      - "kubernetes/**"
+      - "docs/examples/**"
+      - "test/full-setup/**"
+    expired_at: 2027-06-30
+    statement: Pod hardening changes the published charts for their users, so it needs a release of its own.
+  - id: DS-0015
+    paths:
+      - "docker/**"
+    expired_at: 2027-06-30
+    statement: Leftover package cache, a size matter in a multi-stage build.
+  - id: DS-0002
+    paths:
+      - "test/full-setup/**"
+    expired_at: 2027-06-30
+    statement: Local test rig, never deployed.

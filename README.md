@@ -4,7 +4,7 @@
 
 ![Logo](https://github.com/fabiocicerchia/go-proxy-cache/raw/main/docs/assets/logo_small.png)
 
-Simple Reverse Proxy with Caching, written in Go, using Redis.  
+Simple Reverse Proxy with Caching, written in Go, using Redis.\
 \>>> **(semi) production-ready** <<<
 
 [![MIT License](https://img.shields.io/badge/License-MIT-brightgreen.svg?longCache=true)](LICENSE.md)
@@ -30,8 +30,8 @@ Simple Reverse Proxy with Caching, written in Go, using Redis.
 
 ## 💗 Support the Project 💗
 
-This project is only maintained by one person, [Fabio Cicerchia](https://github.com/fabiocicerchia).  
-It started as a simple caching service, now it has a lot of pro functionalities just for FREE 😎  
+This project is only maintained by one person, [Fabio Cicerchia](https://github.com/fabiocicerchia).\
+It started as a simple caching service, now it has a lot of pro functionalities just for FREE 😎\
 Maintaining a project is a very time consuming activity, especially when done alone 💪
 I really want to make this project better and become super cool 🚀
 
@@ -94,7 +94,7 @@ you --->|---->----|--->---|---'     |       |     |   |
 - **Cache Bypass**, by using the HTTP Header `X-Go-Proxy-Cache-Force-Fresh` the request will always be fresh.
 - **Support Chunking**, by replicating exactly the same original amount.
 - **Selective HTTP Status Codes/Methods**, allows caching for different response codes or HTTP methods.
-- **ETag Support**, generating non-weak tags, handling `304 Not Modified`, managing HTTP headers `If-Modified-Since`, `If-Unmodified-Since`, `If-None-Match`, `If-Match`.  
+- **ETag Support**, generating non-weak tags, handling `304 Not Modified`, managing HTTP headers `If-Modified-Since`, `If-Unmodified-Since`, `If-None-Match`, `If-Match`.\
   ETag wrapper doesn't work well with WebSocket and HTTP/2.
 - **Cache Stampede Prevention**, delaying invalidation request to the backend using an extra small random TTL (between 5s and 10s).
 - **Serving Stale Content**, used mainly for avoiding cache stampede, for maximum 10s.
@@ -270,15 +270,15 @@ Any other supervisor can do the same: pass the sockets as fds 3, 4, ... and set
 
 ## Common Errors
 
-- `acme/autocert: server name component count invalid`  
+- `acme/autocert: server name component count invalid`\
   Let's Encrypt cannot be used locally, as described in [this thread](https://community.letsencrypt.org/t/can-i-test-lets-encrypt-client-on-localhost/15627)
-- `acme/autocert: missing certificate`  
+- `acme/autocert: missing certificate`\
   Let's Encrypt cannot be used locally, as described in [this thread](https://community.letsencrypt.org/t/can-i-test-lets-encrypt-client-on-localhost/15627)
-- `501 Not Implemented`  
+- `501 Not Implemented`\
   If there's no domain defined in the main configuration nor in the domain overrides, and a client will request an
   unknown domain the status `501` is returned.
 - WebSocket and TimeoutHandler are not working together, because TimeoutHandler doesn't support Hijacker, so in order to have WebSocket support the setting `TimeoutHandler` must be set to `-1`.
-- `context deadline exceeded`  
+- `context deadline exceeded`\
   The reason is because the timeout on the context.Context of the client-side of the request is shorter than the timeout
   in the server-side handler. This means that the client gives up before any response is written.
 

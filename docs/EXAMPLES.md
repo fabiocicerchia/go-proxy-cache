@@ -78,7 +78,7 @@ curl -H"Host: www.google.com" -v http://127.0.0.1:8080/
 PURGE is denied unless `server.purge.allowed_ips` or `server.purge.secret` is
 configured; send the secret in `X-Go-Proxy-Cache-Purge-Key`.
 
-```concole
+```console
 $ curl -vX PURGE http://localhost/cached/page
 *   Trying 127.0.0.1...
 * TCP_NODELAY set
@@ -97,7 +97,7 @@ $ curl -vX PURGE http://localhost/cached/page
 OK* Closing connection 0
 ```
 
-```concole
+```console
 $ curl -vX PURGE http://localhost/page/not/cached
 *   Trying 127.0.0.1...
 * TCP_NODELAY set
