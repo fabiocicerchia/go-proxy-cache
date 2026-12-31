@@ -7,7 +7,7 @@
 # Copyright (c) 2022 Fabio Cicerchia. https://fabiocicerchia.it. MIT License
 # Repo: https://github.com/fabiocicerchia/go-proxy-cache
 
-FROM amazonlinux:2023 AS builder
+FROM amazonlinux:2023.12.20261217.0 AS builder
 
 ARG BUILD_CMD=build
 
@@ -28,7 +28,7 @@ COPY . ./
 
 RUN make $BUILD_CMD
 
-FROM amazonlinux:2023
+FROM amazonlinux:2023.12.20261217.0
 
 WORKDIR /app
 
