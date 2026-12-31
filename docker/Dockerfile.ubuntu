@@ -7,7 +7,7 @@
 # Copyright (c) 2022 Fabio Cicerchia. https://fabiocicerchia.it. MIT License
 # Repo: https://github.com/fabiocicerchia/go-proxy-cache
 
-FROM ubuntu:24.04 AS builder
+FROM ubuntu:26.04 AS builder
 
 ARG BUILD_CMD=build
 
@@ -30,7 +30,7 @@ COPY . ./
 
 RUN make $BUILD_CMD
 
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 WORKDIR /app
 
